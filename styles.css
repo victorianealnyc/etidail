@@ -80,3 +80,6 @@ a:hover{text-decoration-thickness:.14em}
 .data-scroll{overflow-x:auto;overflow-y:auto}
 .list-embed{padding-block-start:50px}
 .list-embed .dail-filter-wrap:not(.dail-collapsed){margin-block:0 51px}
+
+@media(max-width:560px){.header-inner{padding-block:10px;flex-wrap:wrap;row-gap:6px}.nav{justify-content:flex-end;flex-wrap:wrap;column-gap:.7rem;row-gap:.15rem}.brand{margin-right:auto}}
+@media(max-width:360px){.nav{justify-content:flex-start;width:100%}}
