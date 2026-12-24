@@ -46,7 +46,6 @@ a:hover{text-decoration-thickness:.14em}
 .data-scroll{overflow-x:auto;min-width:0;padding-inline:10px;scrollbar-color:#7f9db7 #eef3f8}
 .data-scroll:focus-visible{outline-offset:-4px}
 .data-embed{min-width:0;min-height:34px}
-.data-embed .dail-filter-wrap.dail-collapsed{display:none!important}
 .data-embed section.cbSearchSpa{margin-block:12px;max-width:100%}
 .data-embed table.cbResultSetTable{width:100%!important}
 .data-embed article{max-width:none!important}
@@ -181,3 +180,7 @@ body[data-page=opinions] .list-embed .dail-filter-wrap .cbSearchSpa .dail-keywor
 .dail-dialog-scroll a{white-space:normal}
 html:has(.dail-info-dialog[open]){overflow:hidden}
 @media(max-width:600px){.dail-info-dialog{width:calc(100% - 24px)}.dail-dialog-card{max-height:88vh;max-height:88dvh}.dail-dialog-header{padding:.6rem .85rem}.dail-dialog-scroll{padding:1rem .95rem 1.25rem;font-size:.96rem}.dail-dialog-scroll .guide-table tr{display:block;border-bottom:1px solid #dbe4ed;padding:.55rem 0}.dail-dialog-scroll .guide-table td,.dail-dialog-scroll .guide-table th{display:block;border:0;padding:.15rem 0}.dail-dialog-scroll .guide-table td:first-child{font-weight:700;color:var(--gw-blue)}}
+
+/* Keep Caspio's responsive display rules from reopening a collapsed filter panel. */
+.data-embed #filters-form-region.dail-collapsed,
+.data-embed #filters-form-region.dail-collapsed > .cbSearchSpa{display:none!important}
