@@ -164,7 +164,7 @@ body[data-page=opinions] .list-embed .dail-filter-wrap .cbSearchSpa .dail-keywor
 
 /* Home information cards: compact pill controls, large accessible dialog. */
 .dail-home-hero .kicker{margin:.75rem 0 0}
-.dail-resources.has-dialogs{display:flex;flex-wrap:wrap;gap:.58rem;align-items:center}
+.dail-resources.has-dialogs{display:flex;flex-wrap:wrap;justify-content:center;gap:.58rem;align-items:center}
 .dail-resource-pill{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:.45rem .94rem;border:1px solid #a9bdce;border-radius:999px;background:#fff;color:var(--gw-blue);font:650 .93rem/1.22 var(--montserrat);cursor:pointer}
 .dail-resource-pill:hover{background:#edf4fa;border-color:#789ab6}
 .dail-info-dialog{width:min(900px,calc(100% - 40px));max-width:none;max-height:none;border:0;padding:0;margin:auto;background:transparent;overflow:visible;color:var(--ink)}
