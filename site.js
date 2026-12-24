@@ -1,0 +1,78 @@
+'use strict';
+(() => {
+  const area = document.querySelector('[data-embed]');
+  if (!area) return;
+  const detail = document.body.dataset.page === 'case' || document.body.dataset.page === 'opinion';
+  const pid = new URL(location.href).searchParams.get('pid');
+  const validId = value => /^\d{1,12}$/.test(value || '');
+  if (detail) {
+    if (!validId(pid)) {
+      area.hidden = true;
+      document.querySelector('.missing').hidden = false;
+      return;
+    }
+    const original = document.querySelector('[data-original]');
+    const url = new URL(original.dataset.original);
+    url.searchParams.set('pid', pid);
+    original.href = url.href;
+  }
+
+  const button = document.querySelector('.filter-button');
+  let open = false;
+  let wrapper;
+  const toggle = () => {
+    if (!wrapper) return;
+    wrapper.classList.toggle('dail-collapsed', !open);
+    button.setAttribute('aria-expanded', String(open));
+  };
+  button?.addEventListener('click', () => { open = !open; toggle(); });
+  const loading = document.querySelector('.loading');
+  const failure = document.querySelector('.failure');
+  const hasContent = () => area.querySelector('section.cbSearchSpa, .cbResultSetTable, .cbResultSetRecord, .cbFormTable');
+  const ready = () => {
+    if (button) {
+      const current = area.querySelector('section.cbSearchSpa')?.parentElement;
+      if (current) {
+        if (wrapper !== current) {
+          wrapper?.classList.remove('dail-filter-wrap', 'dail-collapsed');
+          if (wrapper?.id === 'filters-form-region') wrapper.removeAttribute('id');
+          wrapper = current;
+          wrapper.id = 'filters-form-region';
+          wrapper.classList.add('dail-filter-wrap');
+          toggle();
+        }
+        button.hidden = false;
+      }
+    }
+    if (loading && hasContent()) { loading.hidden = true; failure.hidden = true; }
+  };
+  const localLink = a => {
+    let url;
+    try { url = new URL(a.getAttribute('href'), location.href); } catch { return; }
+    if (url.origin !== 'https://blogs.gwu.edu' || !url.pathname.startsWith('/law-eti/')) return;
+    const id = url.searchParams.get('pid');
+    if (!validId(id)) return;
+    const wpPage = url.searchParams.get('page_id');
+    const path = url.pathname.replace(/\/+$/,'');
+    const route = wpPage === '10' || path.endsWith('/case-detail-page') ? 'case.html'
+      : wpPage === '3271' || path.endsWith('/dail-the-database-of-ai-litigation-opinion-detail') ? 'opinion.html' : '';
+    if (route) a.setAttribute('href', `${route}?pid=${id}`);
+  };
+  area.querySelectorAll('a[href]').forEach(localLink);
+  new MutationObserver(changes => {
+    for (const change of changes) {
+      if (change.type === 'attributes') localLink(change.target);
+      for (const node of change.addedNodes) {
+        if (node.nodeType !== Node.ELEMENT_NODE) continue;
+        if (node.matches('a[href]')) localLink(node);
+        node.querySelectorAll('a[href]').forEach(localLink);
+      }
+    }
+    ready();
+  }).observe(area, {childList:true, subtree:true, attributes:true, attributeFilter:['href']});
+  ready();
+  if (loading && !hasContent()) {
+    loading.hidden = false;
+    setTimeout(() => { if (!hasContent()) { loading.hidden = true; failure.hidden = false; } }, 10000);
+  }
+})();
