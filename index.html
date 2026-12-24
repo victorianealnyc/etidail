@@ -8,8 +8,8 @@
   <title>Database of AI Litigation | DAIL</title>
   <link rel="icon" href="eti-mark.png" type="image/png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Open+Sans:wght@400;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=white-1">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="styles.css?v=cards-1">
+  <script defer src="site.js?v=cards-1"></script>
 </head>
 <body data-page="index">
   <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +20,7 @@
     </div>
   </header>
   <main id="main">
-  <section class="hero dail-home-hero"><div class="shell hero-inner"><div class="hero-copy"><p class="kicker"><span></span>Ethical Tech Initiative · Research database</p><h1>Database of AI Litigation</h1></div></div></section>
+  <section class="hero dail-home-hero"><div class="shell hero-inner"><div class="hero-copy"><h1>Database of AI Litigation</h1><p class="kicker"><span></span>Ethical Tech Initiative · Research database</p></div></div></section>
   <section class="shell dail-intro" aria-label="About the database"><p>The Database of AI Litigation presents information about ongoing and completed litigation involving artificial intelligence and related topics. It covers cases from complaint forward - as soon as we learn of them - whether or not they generate published decisions. It is intended to be broad in scope, covering everything from algorithms used in hiring and credit and criminal sentencing decisions to generative AI training and AI companion liability. A companion database of issued opinions is available in the <a href="opinions.html">opinions database</a>. While still under development, it will continue to expand over time.</p><div class="dail-resources"><details class="dail-resource" id="scope"><summary>Scope</summary><div class="resource-copy">
 
 <p>The Database of AI Litigation presents information about ongoing and completed litigation involving artificial intelligence and related topics. It covers cases from complaint forward - as soon as we learn of them - whether or not they generate published decisions. It is intended to be broad in scope, covering everything from algorithms used in hiring and credit and criminal sentencing decisions to generative AI training and AI companion liability. It also includes some cases concerning statistical analysis and data protection that are of particular relevance to AI projects. It does not include litigation concerning patents that may bear on artificial intelligence or machine learning, although it does include cases addressing inventorship and authorship when AI is used in innovative or creative processes. It also does not currently include securities class actions involving representations that companies may make about artificial intelligence. Those are collected by the <a href="https://securities.stanford.edu/current-trends.html">Stanford Securities Class Action Clearinghouse</a>.</p>
@@ -255,7 +255,7 @@
 <p>The database is co-sponsored by the <a href="https://www.law.gwu.edu/center-law-and-technology">GW Center for Law ahd Technology: The Bernard Center</a>.  It is based on work supported in part by the Institute for Trustworthy AI in Law and Society (TRAILS), which is supported by the National Science Foundation under Award No. 2229885. Any opinions, findings, and conclusions or recommendations expressed in this database are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.</p>
 </p></p></p></div></details><details class="dail-resource" id="suggestions"><summary>Suggestions</summary><div class="resource-copy"><p>If you know of AI litigation that you haven&#x27;t found in our <a href="index.html#database">AI Litigation Database</a>, we would love to hear about it. We would also like to hear any other suggestions that you may have. Please use the contact form below. Thank you!</p><p><a class="text-link" href="https://blogs.gwu.edu/law-eti/suggestions-for-the-ai-litigation-database/">Send a suggestion <span aria-hidden="true">↗</span></a></p></div></details></div></section>
   <section class="shell main-section" id="database" aria-labelledby="db-heading">
-    <div class="section-head"><div><p class="eyebrow">Explore the database</p><h2 id="db-heading">Cases</h2></div><a class="text-link" href="opinions.html">Browse opinions <span aria-hidden="true">→</span></a></div>
+    <div class="section-head"><div><h2 id="db-heading">Cases</h2></div><a class="text-link" href="opinions.html">Browse opinions <span aria-hidden="true">→</span></a></div>
     <div class="panel">
       <div class="panel-head"><button class="filter-button" type="button" aria-controls="filters-form-region" aria-expanded="false" hidden><span class="filter-icon" aria-hidden="true">≡</span> Search filters <span class="arrow" aria-hidden="true">▾</span></button></div>
       <noscript><p class="notice">The live database requires JavaScript.</p></noscript>
@@ -265,6 +265,12 @@
     </div>
     <p class="under-panel">Powered by Caspio. Open a record for details and available documents.</p>
   </section></main>
+  <dialog class="dail-info-dialog" id="dail-info-dialog" aria-labelledby="dail-info-title">
+    <div class="dail-dialog-card">
+      <header class="dail-dialog-header"><h2 id="dail-info-title" tabindex="-1"></h2><button class="dail-dialog-close" type="button" aria-label="Close information card">×</button></header>
+      <div class="dail-dialog-scroll" tabindex="0" role="region" aria-labelledby="dail-info-title"></div>
+    </div>
+  </dialog>
   <footer class="site-footer"><div class="shell foot-inner"><span><strong>DAIL</strong> · Database of AI Litigation</span><a href="https://blogs.gwu.edu/law-eti/">Ethical Tech Initiative ↗</a></div></footer>
 </body>
 </html>

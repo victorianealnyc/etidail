@@ -81,3 +81,48 @@
     setTimeout(() => { if (!hasContent()) { loading.hidden = true; failure.hidden = false; } }, 10000);
   }
 })();
+
+
+(() => {
+  const dialog = document.querySelector('.dail-info-dialog');
+  const resources = document.querySelector('.dail-resources');
+  if (!dialog?.showModal || !resources) return;
+  const card = dialog.querySelector('.dail-dialog-card');
+  const title = dialog.querySelector('h2');
+  const scroll = dialog.querySelector('.dail-dialog-scroll');
+  const close = dialog.querySelector('.dail-dialog-close');
+  let opener;
+  let backdropPress = false;
+  for (const source of resources.querySelectorAll('details.dail-resource')) {
+    const summary = source.querySelector('summary');
+    const content = source.querySelector('.resource-copy');
+    if (!summary || !content) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'dail-resource-pill';
+    button.textContent = summary.textContent.trim();
+    button.setAttribute('aria-haspopup','dialog');
+    button.setAttribute('aria-controls', dialog.id);
+    button.addEventListener('click', () => {
+      opener = button;
+      title.textContent = button.textContent;
+      scroll.replaceChildren(content);
+      dialog.showModal();
+      scroll.scrollTop = 0;
+      title.focus({preventScroll:true});
+    });
+    source.replaceWith(button);
+  }
+  resources.classList.add('has-dialogs');
+  close.addEventListener('click', () => dialog.close());
+  const outside = event => {
+    const {left,right,top,bottom} = card.getBoundingClientRect();
+    return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+  };
+  dialog.addEventListener('pointerdown', event => { backdropPress = event.target === dialog && outside(event); });
+  dialog.addEventListener('click', event => {
+    if (backdropPress && event.target === dialog && outside(event)) dialog.close();
+    backdropPress = false;
+  });
+  dialog.addEventListener('close', () => { opener?.focus({preventScroll:true}); });
+})();
