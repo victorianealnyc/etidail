@@ -1,5 +1,6 @@
-:root{color-scheme:light;--ink:#142d46;--soft:#475c71;--link:#1a517d;--paper:#f7f9fc;--white:#fff;--line:#dbe4ed;--night:#1a3a5c;--serif:Georgia,'Times New Roman',serif;--ui:system-ui,-apple-system,'Segoe UI',sans-serif}
+:root{color-scheme:light;--ink:#142d46;--soft:#475c71;--link:#1a517d;--paper:#fff;--white:#fff;--line:#dbe4ed;--night:#1a3a5c;--serif:Georgia,'Times New Roman',serif;--ui:system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
+html{background:#fff}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);line-height:1.5}
 a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:3px}
 a:hover{text-decoration-thickness:.14em}
@@ -88,7 +89,7 @@ a:hover{text-decoration-thickness:.14em}
 :root{--ui:'Open Sans',Verdana,Geneva,sans-serif;--serif:var(--ui);--gw-blue:#1a3a5c;--montserrat:'Montserrat',var(--ui)}
 .hero,.dail-home-hero{background:var(--gw-blue)}
 .hero h1,.detail-page h1,.main-section h2{letter-spacing:-.025em}
-.dail-home-hero .hero-inner{min-height:240px;display:grid;grid-template-columns:1fr;gap:0;justify-items:start}
+.dail-home-hero .hero-inner{min-height:190px;display:grid;grid-template-columns:1fr;gap:0;justify-items:start}
 .dail-home-hero .hero-copy{width:auto}
 .dail-home-hero h1{font-size:clamp(2.25rem,5.1vw,4.65rem);line-height:1.07;max-width:27ch}
 
@@ -141,4 +142,22 @@ a:hover{text-decoration-thickness:.14em}
   .list-embed .dail-filter-wrap section.cbSearchSpa .cbComboBoxContainer{outline:1px solid #a9bdce;outline-offset:-1px;border-radius:6px;background:#fff}
   .list-embed .dail-filter-wrap section.cbSearchSpa .cbComboBoxContainer select{appearance:none!important;border:0!important;background:transparent!important}
   .list-embed .dail-filter-wrap section.cbSearchSpa .cbComboBoxContainer::after{content:'';position:absolute;pointer-events:none;right:13px;top:15px;width:6px;height:6px;border:solid var(--gw-blue);border-width:0 2px 2px 0;transform:rotate(45deg)}
+}
+
+/* Opinions: preserve the approved equal fields and centered two-column layout. */
+body[data-page=opinions] .list-embed .dail-filter-wrap section.cbSearchSpa{
+  width:min(100%,894px)!important;
+  margin-inline:auto!important;
+  grid-template-columns:124px minmax(0,1fr) 124px minmax(0,1fr)!important;
+  column-gap:10px!important;
+  padding:16px clamp(12px,2vw,26px)!important;
+}
+body[data-page=opinions] .list-embed .dail-filter-wrap section.cbSearchSpa>div:nth-child(4n+3):not(.dail-submit-wrap){padding-left:18px!important}
+body[data-page=opinions] .list-embed .dail-filter-wrap .cbSearchSpa .dail-keyword-field{grid-column:auto!important}
+@media(max-width:850px){
+  body[data-page=opinions] .list-embed .dail-filter-wrap section.cbSearchSpa{grid-template-columns:minmax(100px,.5fr) minmax(0,1fr)!important}
+  body[data-page=opinions] .list-embed .dail-filter-wrap section.cbSearchSpa>div:nth-child(4n+3):not(.dail-submit-wrap){padding-left:0!important}
+}
+@media(max-width:460px){
+  body[data-page=opinions] .list-embed .dail-filter-wrap section.cbSearchSpa{grid-template-columns:minmax(0,1fr)!important}
 }
