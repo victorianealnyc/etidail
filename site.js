@@ -11,10 +11,7 @@
       document.querySelector('.missing').hidden = false;
       return;
     }
-    const original = document.querySelector('[data-original]');
-    const url = new URL(original.dataset.original);
-    url.searchParams.set('pid', pid);
-    original.href = url.href;
+
   }
 
   const button = document.querySelector('.filter-button');
@@ -39,6 +36,14 @@
           wrapper = current;
           wrapper.id = 'filters-form-region';
           wrapper.classList.add('dail-filter-wrap');
+          const search = wrapper.querySelector('.cbSearchSpa');
+          const keyword = [...search.querySelectorAll(':scope > div > label')].find(label => label.textContent.trim().toLowerCase() === 'keyword');
+          if (keyword?.htmlFor) {
+            const input = [...search.querySelectorAll('input[type=text]')].find(field => field.id === keyword.htmlFor);
+            input?.parentElement.classList.add('dail-keyword-field');
+          }
+          const submit = search.querySelector('input[type=submit],button[type=submit]');
+          submit?.parentElement.classList.add('dail-submit-wrap');
           toggle();
         }
         button.hidden = false;

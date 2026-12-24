@@ -83,3 +83,57 @@ a:hover{text-decoration-thickness:.14em}
 
 @media(max-width:560px){.header-inner{padding-block:10px;flex-wrap:wrap;row-gap:6px}.nav{justify-content:flex-end;flex-wrap:wrap;column-gap:.7rem;row-gap:.15rem}.brand{margin-right:auto}}
 @media(max-width:360px){.nav{justify-content:flex-start;width:100%}}
+
+/* Match the original DAIL page's headings, body copy, and dark blue. */
+:root{--ui:'Open Sans',Verdana,Geneva,sans-serif;--serif:var(--ui);--gw-blue:#1a3a5c;--montserrat:'Montserrat',var(--ui)}
+.hero,.dail-home-hero{background:var(--gw-blue)}
+.hero h1,.detail-page h1,.main-section h2{letter-spacing:-.025em}
+.dail-home-hero .hero-inner{min-height:240px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.5rem,4vw,4rem);justify-items:start}
+.dail-home-hero .hero-copy{width:auto}
+.dail-home-hero h1{font-size:clamp(2.25rem,5.1vw,4.65rem);line-height:1.07;max-width:14ch}
+.eti-hero-logo{width:100%;display:block;background:white;border-radius:8px;padding:clamp(.6rem,2vw,1.05rem);line-height:0}
+.eti-hero-logo img{width:100%;height:auto;display:block}
+.dail-intro{padding-top:24px;font-family:var(--montserrat);font-size:1rem;line-height:1.65}
+.dail-intro>p{max-width:99ch;margin:0 0 1rem}
+.dail-resources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;align-items:start}
+.dail-resource{display:contents}
+.dail-resource summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.45rem;grid-row:1;border:1px solid #bfcfdd;border-radius:8px;padding:.62rem .8rem;background:#fff;color:#1a3a5c;font-weight:650;cursor:pointer;min-height:44px}
+.dail-resource summary::-webkit-details-marker{display:none}
+.dail-resource summary::after{content:'+';font:600 1.2rem var(--ui)}
+.dail-resource[open] summary::after{content:'−'}
+.dail-resource[open] summary,.dail-resource summary:hover{background:#ebf2f8;border-color:#91abc2}
+.resource-copy{grid-column:1/-1;background:#fff;border:1px solid #d8e2eb;border-radius:8px;padding:1rem 1.2rem;min-width:0}
+.dail-resource:not([open]) .resource-copy{display:none}
+.resource-copy>p:first-child{margin-top:0}.resource-copy>p:last-child{margin-bottom:0}
+.guide-table{overflow-x:auto}.guide-table table{border-collapse:collapse;width:100%;margin-bottom:1.2rem}.guide-table td,.guide-table th{border-bottom:1px solid #dbe4ed;padding:.5rem;vertical-align:top;text-align:left}
+@media(max-width:650px){.dail-home-hero .hero-inner{grid-template-columns:1fr;gap:1.25rem;min-height:0;padding-block:25px}.dail-home-hero h1{max-width:18ch}.eti-hero-logo{width:min(100%,390px)}.dail-resources{grid-template-columns:1fr 1fr}.dail-resource summary{grid-row:auto}}
+
+/* Style the existing Caspio controls without replacing or moving them. */
+.panel-head{background:#f1f5f9;border-bottom:1px solid #dce5ed}
+.filter-button{min-height:42px;background:#fff;border-color:#afc0d0;color:var(--gw-blue);font-family:var(--ui)}
+.filter-button:hover,.filter-button[aria-expanded=true]{background:#e5eef7;color:var(--gw-blue)}
+.list-embed .dail-filter-wrap:not(.dail-collapsed){min-width:0;padding:0 8px 10px;margin-top:-32px;background:#fff;border:0}
+.list-embed .dail-filter-wrap section.cbSearchSpa{display:grid!important;grid-template-columns:minmax(110px,145px) minmax(0,1fr) minmax(110px,145px) minmax(0,1fr)!important;gap:10px 12px!important;padding:15px!important;align-items:center!important;border:1px solid #dce5ed;border-radius:8px;background:#f8fafd!important;width:100%!important}
+.list-embed .dail-filter-wrap section.cbSearchSpa>div{grid-area:auto!important;float:none!important;margin:0!important;min-width:0;background:none!important;padding:0!important;text-align:left!important}
+.list-embed .dail-filter-wrap .cbSearchSpa label{font:700 .83rem/1.25 var(--ui)!important;color:var(--gw-blue)!important}
+.list-embed .dail-filter-wrap .cbSearchSpa .dail-keyword-field{grid-column:span 3!important}
+.list-embed .dail-filter-wrap .cbSearchSpa input[type=text],.list-embed .dail-filter-wrap .cbSearchSpa select.cbFormSelect{display:block;width:100%!important;min-width:0!important;max-width:100%!important;min-height:39px!important;box-sizing:border-box!important;padding:7px 10px!important;color:#142e33!important;background:#fff!important;border:1px solid #a9bdce!important;border-radius:6px!important;font:400 .88rem var(--ui)!important}
+.list-embed .dail-filter-wrap .cbSearchSpa .dail-keyword-field input{background:#eef5fb!important;border-color:#6c91ae!important}
+.list-embed .dail-filter-wrap .cbSearchSpa .cbComboBoxContainer{width:100%!important;max-width:100%!important;min-width:0!important}
+.list-embed .dail-filter-wrap .cbSearchSpa .dail-submit-wrap{grid-column:1/-1!important}
+.list-embed .dail-filter-wrap .cbSearchSpa .dail-submit-wrap input{padding:8px 18px;min-height:39px;background:var(--gw-blue);color:#fff;border:1px solid transparent;border-radius:6px;cursor:pointer;font:700 .87rem var(--ui)}
+.list-embed .dail-filter-wrap .cbSearchSpa .dail-submit-wrap input:hover{background:#245079}
+@media(max-width:780px){.list-embed .dail-filter-wrap section.cbSearchSpa{grid-template-columns:minmax(110px,.45fr) minmax(0,1fr)!important}.list-embed .dail-filter-wrap .cbSearchSpa .dail-keyword-field{grid-column:auto!important}}
+@media(max-width:430px){.list-embed .dail-filter-wrap section.cbSearchSpa{grid-template-columns:100%!important;gap:5px!important}.list-embed .dail-filter-wrap section.cbSearchSpa>.cbFormLabel{margin-top:6px!important}}
+
+.list-embed .dail-filter-wrap section.cbSearchSpa{overflow:visible!important}
+.list-embed .dail-filter-wrap section.cbSearchSpa>div:not(:empty){display:block!important;position:relative!important}
+.list-embed .dail-filter-wrap section.cbSearchSpa>div:has(input[type=text],select.cbFormSelect){min-height:39px}
+.list-embed .dail-filter-wrap section.cbSearchSpa>div .cbComboBoxContainer{position:relative!important;display:block!important;height:39px!important;min-height:39px!important;inset:auto!important}
+.list-embed .dail-filter-wrap section.cbSearchSpa .cbComboBoxContainer select{display:block!important;width:100%!important;height:39px!important;margin:0!important;border:1px solid #a9bdce!important;border-radius:6px!important;background:white!important;color:var(--gw-blue)!important}
+.list-embed .dail-filter-wrap section.cbSearchSpa .cbComboBoxContainer input[role=combobox]{width:calc(100% - 26px)!important;height:39px!important;margin:0!important;border:0!important;background:transparent!important;cursor:pointer}
+.list-embed .dail-filter-wrap section.cbSearchSpa .cbComboBoxContainer div[id^=CoverDiv]{height:39px!important}
+.list-embed .dail-filter-wrap section.cbSearchSpa>div.flatpickr-input{display:flex!important;align-items:center;position:relative}
+.nav .researcher-nav{color:var(--gw-blue)}
+.brand img{border-radius:4px}
+.list-embed .dail-filter-wrap section.cbSearchSpa .cbComboBoxContainer select,.list-embed .dail-filter-wrap section.cbSearchSpa .cbComboBoxContainer input[role=combobox],.list-embed .dail-filter-wrap section.cbSearchSpa .cbComboBoxContainer div[id^=CoverDiv]{position:absolute!important;top:0!important;left:0!important}

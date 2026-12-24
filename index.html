@@ -6,7 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Track ongoing and completed litigation involving artificial intelligence, from the first complaint through decisions and later developments.">
   <title>Database of AI Litigation | DAIL</title>
-  <link rel="icon" href="dail.svg" type="image/svg+xml">
+  <link rel="icon" href="eti-mark.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Open+Sans:wght@400;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script defer src="site.js"></script>
 </head>
@@ -14,17 +15,252 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="index.html" aria-label="DAIL home"><img src="dail.svg" width="34" height="34" alt="">DAIL</a>
-      <nav aria-label="Main navigation" class="nav"><a href="index.html" aria-current="page">Home</a><a href="opinions.html">Opinions</a><a href="about.html">About</a><a class="researcher-nav" href="https://c7amf338.caspio.com/dp/c2bb9000f616f168e97d4ee3a096" aria-label="Researchers: sign in to the DAIL dashboard">Researchers</a><a class="eti" href="https://blogs.gwu.edu/law-eti/">ETI <span aria-hidden="true">↗</span><span class="sr-only">: Ethical Tech Initiative</span></a></nav>
+      <a class="brand" href="index.html" aria-label="DAIL home"><img src="eti-mark.png" width="34" height="34" alt="">DAIL</a>
+      <nav aria-label="Main navigation" class="nav"><a href="index.html" aria-current="page">Home</a><a href="opinions.html">Opinions</a><a href="about.html">About</a><a class="researcher-nav" href="https://c7amf338.caspio.com/dp/c2bb9000f616f168e97d4ee3a096" aria-label="Researchers: sign in to the DAIL dashboard">Research Dashboard</a><a class="eti" href="https://blogs.gwu.edu/law-eti/">ETI <span aria-hidden="true">↗</span><span class="sr-only">: Ethical Tech Initiative</span></a></nav>
     </div>
   </header>
-  <main id="main"><section class="hero"><div class="shell hero-inner"><div class="hero-copy"><p class="kicker"><span></span>Ethical Tech Initiative · Research database</p><h1>Database of<br> AI Litigation</h1><p class="lede">Track ongoing and completed litigation involving artificial intelligence, from the first complaint through decisions and later developments.</p><a class="primary" href="#database">Explore cases <span aria-hidden="true">↓</span></a></div><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 240 240" fill="none"><circle cx="120" cy="120" r="96"/><circle cx="120" cy="120" r="72"/><ellipse cx="120" cy="120" rx="48" ry="96"/><ellipse cx="120" cy="120" rx="96" ry="47"/><path d="M24 120h192M120 24v192M52 52l136 136M52 188L188 52"/><circle class="hero-dot" cx="166" cy="46" r="4"/><circle class="hero-dot" cx="55" cy="154" r="4"/><circle class="hero-dot" cx="120" cy="120" r="5"/></svg></div></div></section><section class="shell main-section" id="database" aria-labelledby="db-heading">
+  <main id="main">
+  <section class="hero dail-home-hero"><div class="shell hero-inner"><div class="hero-copy"><p class="kicker"><span></span>Ethical Tech Initiative · Research database</p><h1>Database of AI Litigation</h1><a class="primary" href="#database">Explore cases <span aria-hidden="true">↓</span></a></div><a class="eti-hero-logo" href="https://blogs.gwu.edu/law-eti/"><img src="eti-logo.png" width="1920" height="190" alt="Ethical Tech Initiative at The George Washington University"></a></div></section>
+  <section class="shell dail-intro" aria-label="About the database"><p>The Database of AI Litigation presents information about ongoing and completed litigation involving artificial intelligence and related topics. It covers cases from complaint forward - as soon as we learn of them - whether or not they generate published decisions. It is intended to be broad in scope, covering everything from algorithms used in hiring and credit and criminal sentencing decisions to generative AI training and AI companion liability. A companion database of issued opinions is available in the <a href="opinions.html">opinions database</a>. While still under development, it will continue to expand over time.</p><div class="dail-resources"><details class="dail-resource" id="scope"><summary>Scope</summary><div class="resource-copy">
+
+<p>The Database of AI Litigation presents information about ongoing and completed litigation involving artificial intelligence and related topics. It covers cases from complaint forward - as soon as we learn of them - whether or not they generate published decisions. It is intended to be broad in scope, covering everything from algorithms used in hiring and credit and criminal sentencing decisions to generative AI training and AI companion liability. It also includes some cases concerning statistical analysis and data protection that are of particular relevance to AI projects. It does not include litigation concerning patents that may bear on artificial intelligence or machine learning, although it does include cases addressing inventorship and authorship when AI is used in innovative or creative processes. It also does not currently include securities class actions involving representations that companies may make about artificial intelligence. Those are collected by the <a href="https://securities.stanford.edu/current-trends.html">Stanford Securities Class Action Clearinghouse</a>.</p>
+
+</div></details><details class="dail-resource" id="guide"><summary>Guide</summary><div class="resource-copy"><p>This Guide describes each field in the <a href="index.html#database">Database of AI Litigation</a>, explains what information it contains, and indicates how entries are formatted.</p>
+<h3>Summaries</h3>
+<p>These fields provide narrative context for each case, offering both a factual overview and an assessment of the case is broader importance.</p>
+<div class="guide-table" tabindex="0" aria-label="Guide fields"><table>
+<tbody>
+<tr>
+<td>
+<p><strong>Summary of Facts and Activity to Date</strong></p>
+</td>
+<td>
+<p>A narrative summary describing key facts of the case and its procedural history. This summary is intended to give readers a clear understanding of the case without needing to consult the full docket or source documents.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Summary of Significance</strong></p>
+</td>
+<td>
+<p>A brief explanation (typically a few sentences) of why the case is noteworthy and what broader implications it may have for AI law, policy, or the relevant area of application.</p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Jurisdiction and Court Information</h3>
+<p>These fields describe where the case was filed, and where it is currently being litigated. These fields further explain the status of the case and organizations involved. Court names follow legal citation rules.</p>
+<div class="guide-table" tabindex="0" aria-label="Guide fields"><table>
+<tbody>
+<tr>
+<td>
+<p><strong>Jurisdiction Filed</strong></p>
+</td>
+<td>
+<p>The court in which the case was originally filed, abbreviated according to standard legal citation format (Table 1 of The Bluebook).</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Class Action</strong></p>
+</td>
+<td>
+<p>Indicates whether the case is a class action lawsuit. Possible statuses: Yes, No, Ruled On, or In Process. &quot;Ruled On&quot; indicates that the court has decided regarding class certification. &quot;In Process&quot; indicates that class certification is still pending.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Status/Disposition</strong></p>
+</td>
+<td>
+<p>Indicates whether a case is currently Active or Inactive. A case is marked Inactive when it has been fully resolved (e.g., through settlement, dismissal, or final judgment). Cases that have been consolidated into another docket are also marked Inactive, with the consolidated case noted in the summary. Note: A case remains Active even after a summary judgment order, as that order may still be appealed.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Organizations Involved</strong></p>
+</td>
+<td>
+<p>A list of all organizations involved in the case, including named parties and relevant third parties, separated by commas or semicolons.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Current Jurisdiction </strong></p>
+</td>
+<td>
+<p>The court in which the case is currently being litigated. This field does not change when a case is on appeal; it reflects the trial court where the case is pending.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Published Opinions</strong></p>
+</td>
+<td>
+<p>Indicates whether one or more published court opinions are available for the case. A checked box means that at least one opinion has been published and is accessible.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Jurisdiction Name</strong></p>
+</td>
+<td>
+<p>The name of the U.S. state or country where the case is being litigated. For cases in U.S. federal courts, the state name is followed by &quot;(federal)&quot; to distinguish it from state court cases.</p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Dates, Case Status &amp; Activity</h3>
+<p>These fields represent the issues at the heart of each case, the AI models involved, the areas of application and most recent developments in the litigation.  </p>
+<div class="guide-table" tabindex="0" aria-label="Guide fields"><table>
+<tbody>
+<tr>
+<td>
+<p><strong>Date Added</strong></p>
+</td>
+<td>
+<p>The date on which the case was added to the DAIL database.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Area of Application</strong></p>
+</td>
+<td>
+<p>The general area(s) of AI application that the case is concerned with.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Most Recent Activity</strong></p>
+</td>
+<td>
+<p>A brief phrase describing the most recent significant development in the case, like an important motion, an opinion issuing or a settlement.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Issues</strong></p>
+</td>
+<td>
+<p>A list of the legal issues the case presents.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Most Recent Activity Date</strong></p>
+</td>
+<td>
+<p>The date of the most recent development in the case like a ruling, motion or settlement.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Algorithm Name</strong></p>
+</td>
+<td>
+<p>The specific AI algorithm(s) or systems that are involved in the litigation.</p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Dockets</h3>
+<p>Each case entry includes one or more docket records that are linked to official court docket and filings for a case. If a case is transferred to a different court or assigned another docket number, all dockets are listed together on the case page.</p>
+<div class="guide-table" tabindex="0" aria-label="Guide fields"><table>
+<tbody>
+<tr>
+<td>
+<p><strong>Court</strong></p>
+</td>
+<td>
+<p>The name of the court in which the docket is filed, including jurisdiction (state or federal).</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Number</strong></p>
+</td>
+<td>
+<p>The official docket or case number assigned by the court. This is the identifier used to look up the case in that courts records.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Link</strong></p>
+</td>
+<td>
+<p>A hyperlink to the court’s docket page or external source (e.g., CourtListener) where the docket can be accessed.</p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Documents</h3>
+<p>Key court filings and legal documents associated with the case are listed under Documents. These usually include the complaint, significant motions, court orders, and opinions.</p>
+<div class="guide-table" tabindex="0" aria-label="Guide fields"><table>
+<tbody>
+<tr>
+<td>
+<p><strong>Document</strong></p>
+</td>
+<td>
+<p>The title or description of the court filing or legal document (e.g., Complaint, Motion to Dismiss, Reply Brief).</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Link</strong></p>
+</td>
+<td>
+<p>A hyperlink to the full text document. Documents may be hosted on court websites, CourtListener or the DAIL Dropbox if no stable public link is available.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Date</strong></p>
+</td>
+<td>
+<p>A hyperlink to the court’s docket page or external source (e.g. CourtListener) where the docket can be accessed.</p>
+</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Secondary Resources</h3>
+<p>When available, cases include links to news articles, law firm analyses, or other published commentary that discuss the case. These resources provide additional context and are particularly useful when primary court documents are not publicly accessible.</p>
+<div class="guide-table" tabindex="0" aria-label="Guide fields"><table>
+<tbody>
+<tr>
+<td>
+<p><strong>Title</strong></p>
+</td>
+<td>
+<p>The headline or title of the article, blog or secondary source that discusses or analyzes the case.</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Link</strong></p>
+</td>
+<td>
+<p>A hyperlink to the full article or resource. Secondary sources may include newspaper articles, law firm blog posts, or other published commentary about the case.</p>
+</td>
+</tr>
+</tbody>
+</table></div></div></details><details class="dail-resource" id="credits"><summary>Credits</summary><div class="resource-copy">
+<p>Many people have contributed to the <a href="index.html#database">Database of AI Litigation</a>.  They include:
+
+<p>Research and writing: GW Law students Jenna Fattah, Xiaonan (Caroline) Qu, Beatriz Beserra, Andrew Ware, Allie Schiele, Junhao Chen, Sydney Huppert, Zoe Kim, Molly Brown, Jenny Tavares, Rachel Lobel, Victoria Neal, Maya Clark, Aiymgul Kachyke, Kristina Aleshina, Angela Kim, and Prof. Robert Brauneis.
+
+<p>Implementation of the database on the Caspio platform: GW students Sean Zhao, Aneri Girishbhai Patel, Ji Wang, Sydney Huppert, Victoria Neal, and Prof. Robert Brauneis.
+
+<p>The database is co-sponsored by the <a href="https://www.law.gwu.edu/center-law-and-technology">GW Center for Law ahd Technology: The Bernard Center</a>.  It is based on work supported in part by the Institute for Trustworthy AI in Law and Society (TRAILS), which is supported by the National Science Foundation under Award No. 2229885. Any opinions, findings, and conclusions or recommendations expressed in this database are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.</p>
+</p></p></p></div></details><details class="dail-resource" id="suggestions"><summary>Suggestions</summary><div class="resource-copy"><p>If you know of AI litigation that you haven&#x27;t found in our <a href="index.html#database">AI Litigation Database</a>, we would love to hear about it. We would also like to hear any other suggestions that you may have. Please use the contact form below. Thank you!</p><p><a class="text-link" href="https://blogs.gwu.edu/law-eti/suggestions-for-the-ai-litigation-database/">Send a suggestion <span aria-hidden="true">↗</span></a></p></div></details></div></section>
+  <section class="shell main-section" id="database" aria-labelledby="db-heading">
     <div class="section-head"><div><p class="eyebrow">Explore the database</p><h2 id="db-heading">Cases</h2></div><a class="text-link" href="opinions.html">Browse opinions <span aria-hidden="true">→</span></a></div>
     <div class="panel">
-      <div class="panel-head"><button class="filter-button" type="button" aria-controls="filters-form-region" aria-expanded="false" hidden><span class="filter-icon" aria-hidden="true">≡</span> Search filters <span class="arrow" aria-hidden="true">▾</span></button><a href="https://blogs.gwu.edu/law-eti/ai-litigation-database/">Open on GW Blogs ↗</a></div>
-      <noscript><p class="notice">The live database requires JavaScript. <a href="https://blogs.gwu.edu/law-eti/ai-litigation-database/">Open the original on GW Blogs.</a></p></noscript>
+      <div class="panel-head"><button class="filter-button" type="button" aria-controls="filters-form-region" aria-expanded="false" hidden><span class="filter-icon" aria-hidden="true">≡</span> Search filters <span class="arrow" aria-hidden="true">▾</span></button></div>
+      <noscript><p class="notice">The live database requires JavaScript.</p></noscript>
       <p class="notice loading" role="status" hidden>Loading the live database…</p>
-      <p class="notice failure" role="status" hidden>The live database is taking longer than expected. <a href="https://blogs.gwu.edu/law-eti/ai-litigation-database/">Try the version on GW Blogs.</a></p>
+      <p class="notice failure" role="status" hidden>The live database is taking longer than expected. Reload this page to try again.</p>
       <div class="data-scroll" tabindex="0" role="region" aria-label="Scrollable cases database"><div class="data-embed list-embed" data-embed><script src="https://c7amf338.caspio.com/dp/c2bb900059f36a69ab3641b59ba4/emb"></script></div></div>
     </div>
     <p class="under-panel">Powered by Caspio. Open a record for details and available documents.</p>
