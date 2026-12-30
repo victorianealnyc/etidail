@@ -55,7 +55,8 @@
     let url;
     try { url = new URL(a.getAttribute('href'), location.href); } catch { return; }
     if (url.origin !== 'https://blogs.gwu.edu' || !url.pathname.startsWith('/law-eti/')) return;
-    const id = url.searchParams.get('pid');
+    // Caspio writes some record links as pid=251.00.
+    const id = (url.searchParams.get('pid') || '').replace(/\.0+$/, '');
     if (!validId(id)) return;
     const wpPage = url.searchParams.get('page_id');
     const path = url.pathname.replace(/\/+$/,'');
